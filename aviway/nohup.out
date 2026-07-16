@@ -1,0 +1,8 @@
+mysqld: Deprecated program name. It will be removed in a future release, use '/usr/libexec/mariadbd' instead
+2026-07-15  4:52:13 0 [Warning] Can't create test file '/var/lib/mysql/guud.lower-test' (Errcode: 13 "Permission denied")
+mysqld: One can only use the --user switch if running as root
+mysqld: Can't create file '/var/log/mariadb/mariadb.log' (errno: 13 "Permission denied")
+2026-07-15  4:52:13 0 [Note] Starting MariaDB 11.8.8-MariaDB source revision 46a8eb42a520193686d9a16d4cea4b3e002917e4 server_uid RbVVKZ6wnfyukVCtyHrqAQpvrpI= as process 36373
+2026-07-15  4:52:13 0 [ERROR] mysqld: Can't create/write to file './ddl_recovery.log' (Errcode: 13 "Permission denied")
+2026-07-15  4:52:13 0 [ERROR] DDL_LOG: Failed to create ddl log file: ./ddl_recovery.log
+2026-07-15  4:52:13 0 [ERROR] Aborting

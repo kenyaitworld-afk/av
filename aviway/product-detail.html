@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Cabin Tote — AVIWAY Premium Aviation Lifestyle</title>
+  <meta name="description" content="The Cabin Tote by AVIWAY. A premium crew-tested travel tote engineered for the modern journey." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .product-page{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--cloud);min-height:100vh;}
+    .product-gallery{display:flex;flex-direction:column;gap:0;position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto;}
+    .product-gallery::-webkit-scrollbar{width:0;}
+    .product-gallery img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover;}
+    .product-info{padding:3.5rem 3.5rem 5rem;display:flex;flex-direction:column;gap:1.6rem;position:sticky;top:68px;align-self:start;max-height:calc(100vh - 68px);overflow-y:auto;}
+    .product-info::-webkit-scrollbar{width:0;}
+    .product-info .eyebrow{margin-bottom:0;color:var(--red);}
+    .product-info h1{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:0;font-weight:500;letter-spacing:-.01em;line-height:1.1;}
+    .product-price{font-size:1.15rem;font-weight:400;color:var(--ink);letter-spacing:.02em;}
+    .product-swatches{margin-top:0;}
+    .product-swatches h5{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--grey);margin-bottom:0.6rem;font-weight:500;}
+    .swatch-list{display:flex;flex-wrap:wrap;gap:8px;}
+    .swatch-list a{display:block;width:52px;height:52px;overflow:hidden;border:2px solid rgba(0,0,0,.08);transition:all .3s cubic-bezier(.25,.46,.45,.94);border-radius:0;cursor:pointer;}
+    .swatch-list a.active{border-color:var(--red);transform:translateY(-2px);}
+    .swatch-list a:hover{border-color:var(--red);}
+    .swatch-list a img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+    .swatch-list a:hover img{transform:scale(1.08);}
+    .size-selector{margin-top:0;}
+    .size-selector .size-header{display:flex;justify-content:space-between;align-items:center;}
+    .size-selector h5{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--grey);font-weight:500;}
+    .size-selector .size-guide-link{font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--red);cursor:pointer;border-bottom:1px solid transparent;transition:all .3s;font-weight:500;}
+    .size-selector .size-guide-link:hover{border-color:var(--red);}
+    .size-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:0.6rem;}
+    .size-options a{padding:0.55rem 1.2rem;font-size:0.75rem;letter-spacing:0.06em;text-transform:uppercase;border:1px solid rgba(0,0,0,.12);cursor:pointer;transition:all .3s cubic-bezier(.25,.46,.45,.94);background:transparent;color:var(--ink);min-width:44px;text-align:center;font-weight:500;}
+    .size-options a:hover{border-color:var(--ink);transform:translateY(-1px);}
+    .size-options a.active{background:var(--ink);color:var(--cream);border-color:var(--ink);}
+    .add-to-cart-btn{width:100%;padding:1.15rem;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;background:var(--ink);color:var(--cream);border:none;cursor:pointer;transition:all .4s cubic-bezier(.25,.46,.45,.94);text-align:center;margin-top:0.5rem;font-weight:500;position:relative;overflow:hidden;}
+    .add-to-cart-btn::after{content:'';position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.25,.46,.45,.94);z-index:0;}
+    .add-to-cart-btn:hover::after{transform:scaleX(1);transform-origin:left;}
+    .add-to-cart-btn:hover{border-color:var(--red);}
+    .add-to-cart-btn span{position:relative;z-index:1;}
+    .product-tabs{margin-top:0.5rem;border-top:1px solid rgba(0,0,0,.06);}
+    .product-tab{border-bottom:1px solid rgba(0,0,0,.06);}
+    .product-tab .tab-header{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;cursor:pointer;font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:500;transition:color .3s;}
+    .product-tab .tab-header:hover{color:var(--red);}
+    .product-tab .tab-header svg{width:10px;height:10px;transition:transform .3s;fill:currentColor;}
+    .product-tab.open .tab-header svg{transform:rotate(180deg);}
+    .product-tab .tab-content{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;padding:0;}
+    .product-tab.open .tab-content{max-height:600px;padding:0 0 1.2rem;}
+    .product-tab .tab-content p,.product-tab .tab-content li{font-size:0.88rem;color:var(--charcoal);line-height:1.7;}
+    .product-tab .tab-content ul{padding-left:1.2rem;}
+    .product-tab .tab-content ul li{list-style:none;position:relative;padding-left:1.2rem;}
+    .product-tab .tab-content ul li::before{content:'→';position:absolute;left:0;color:var(--red);font-size:0.8rem;}
+    .product-meta{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:0.72rem;color:var(--grey);padding-top:0.8rem;letter-spacing:.04em;font-weight:500;}
+    .product-meta span{position:relative;padding-right:1.5rem;}
+    .product-meta span:not(:last-child)::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:3px;height:3px;border-radius:50%;background:var(--grey);}
+    @media(max-width:900px){.product-page{grid-template-columns:1fr;}.product-gallery{position:static;height:auto;overflow:visible;}.product-gallery img{aspect-ratio:3/4;}.product-info{position:static;max-height:none;overflow:visible;padding:2.5rem 1.5rem 3rem;}}
+  </style>
+</head>
+<body>
+  <!-- Announcement bar -->
+  <div class="announce">Complimentary worldwide DHL shipping over KES 15,000 — Welcome Aboard.</div>
+
+  <!-- Header -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="shop.php">Shop</a>
+        <a href="shop.php">Collections</a>
+        <a href="journal.html">Journal</a>
+      </nav>
+      <a href="index.html" class="brand">AVIWAY</a>
+      <div class="nav-right">
+        <button class="icon-btn" aria-label="Search">Search</button>
+        <button class="icon-btn" aria-label="Account">Account</button>
+        <button class="cart" aria-label="Cart">Bag (<span class="cart-count">0</span>)<span class="cart-badge" id="cartBadge">0</span></button>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu-overlay" id="menuOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-btn" id="closeMenu">✕</button>
+     <a href="index.html">Home</a>
+     <a href="shop.php">Shop</a>
+     <a href="shop.php">Collections</a>
+     <a href="journal.html">Journal</a>
+     <a href="index.html#account" style="margin-top:20px;color:var(--red);">Account</a>
+  </div>
+
+  <!-- Breadcrumb -->
+  <div style="background:var(--cloud);padding:0.9rem 6vw;border-bottom:1px solid rgba(0,0,0,.05);">
+    <div style="max-width:var(--maxw);margin:0 auto;font-size:0.72rem;color:var(--grey);letter-spacing:0.06em;font-weight:400;">
+      <a href="index.html" style="color:var(--grey);transition:color .3s;">Home</a> <span style="color:rgba(0,0,0,.2);margin:0 .6rem;">/</span> <a href="shop.php" style="color:var(--grey);transition:color .3s;">Shop</a> <span style="color:rgba(0,0,0,.2);margin:0 .6rem;">/</span> <span style="color:var(--ink);font-weight:500;">The Cabin Tote</span>
+    </div>
+  </div>
+
+  <!-- Product Page (Kai Collective layout) -->
+  <div class="product-page">
+    <!-- Left: Gallery -->
+    <div class="product-gallery">
+      <img src="IMG-20260709-WA0003.jpg" alt="The Cabin Tote" loading="lazy" />
+      <img src="IMG-20260709-WA0002.jpg" alt="The Cabin Tote - detail" loading="lazy" />
+      <img src="IMG-20260709-WA0004.jpg" alt="The Cabin Tote - detail" loading="lazy" />
+      <img src="IMG-20260709-WA0003.jpg" alt="The Cabin Tote - detail" loading="lazy" />
+      <img src="IMG-20260709-WA0002.jpg" alt="The Cabin Tote - detail" loading="lazy" />
+    </div>
+
+    <!-- Right: Info Panel (sticky) -->
+    <div class="product-info" id="productInfo">
+      <div>
+        <p class="eyebrow">Just Landed</p>
+        <h1>The Cabin Tote</h1>
+        <div class="product-price">KES 12,500</div>
+      </div>
+
+      <p style="font-size:0.92rem;color:var(--charcoal);line-height:1.7;font-weight:300;">Engineered for the crew lifestyle — spacious enough for a 15" laptop and a change of uniform, compact enough for the overhead bin. Heavyweight cotton canvas with YKK zippers and leather trims.</p>
+
+      <!-- Color Swatches -->
+      <div class="product-swatches">
+        <h5>Colour: Brown</h5>
+        <div class="swatch-list">
+          <a href="#" class="active"><img src="IMG-20260709-WA0003.jpg" alt="Brown" /></a>
+          <a href="#"><img src="IMG-20260709-WA0004.jpg" alt="Black" /></a>
+          <a href="#"><img src="IMG-20260709-WA0002.jpg" alt="Olive" /></a>
+          <a href="#"><img src="IMG-20260709-WA0003.jpg" alt="Navy" /></a>
+        </div>
+      </div>
+
+      <!-- Size Selector -->
+      <div class="size-selector">
+        <div class="size-header">
+          <h5>Size</h5>
+          <span class="size-guide-link">Size Guide</span>
+        </div>
+        <div class="size-options">
+          <a href="#" class="active">One Size</a>
+        </div>
+      </div>
+
+      <!-- Add to Cart -->
+      <button class="add-to-cart-btn quick-add" data-product="Cabin Tote">Add to Bag — KES 12,500</button>
+
+      <!-- Accordion Tabs -->
+      <div class="product-tabs">
+        <div class="product-tab open">
+          <div class="tab-header">
+            <span>Details</span>
+            <svg viewBox="0 0 10 6"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </div>
+          <div class="tab-content">
+            <ul>
+              <li>Heavyweight cotton canvas (500 GSM)</li>
+              <li>YKK brass zippers throughout</li>
+              <li>Padded laptop sleeve (fits 15")</li>
+              <li>Interior zip pocket + 2 slip pockets</li>
+              <li>Leather anchor strap details</li>
+              <li>Dimensions: 42cm x 32cm x 14cm</li>
+            </ul>
+          </div>
+        </div>
+        <div class="product-tab">
+          <div class="tab-header">
+            <span>Composition & Care</span>
+            <svg viewBox="0 0 10 6"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </div>
+          <div class="tab-content">
+            <ul>
+              <li>100% Heavyweight Cotton Canvas</li>
+              <li>Genuine leather trims</li>
+              <li>Spot clean only</li>
+              <li>Store in cool dry place</li>
+            </ul>
+          </div>
+        </div>
+        <div class="product-tab">
+          <div class="tab-header">
+            <span>Delivery & Returns</span>
+            <svg viewBox="0 0 10 6"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </div>
+          <div class="tab-content">
+            <p>Complimentary worldwide DHL shipping over KES 15,000. Orders dispatched 1-3 days. Returns accepted within 14 days of receipt. Items must be unused with tags attached.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meta info -->
+      <div class="product-meta">
+        <span>Free DHL Shipping</span>
+        <span>M-Pesa Accepted</span>
+        <span>14-Day Returns</span>
+        <span>Crew Tested</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Accordion tabs
+    document.querySelectorAll('.tab-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const tab = header.parentElement;
+        tab.classList.toggle('open');
+      });
+    });
+    // Color swatches
+    document.querySelectorAll('.swatch-list a').forEach(swatch => {
+      swatch.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelectorAll('.swatch-list a').forEach(s => s.classList.remove('active'));
+        swatch.classList.add('active');
+      });
+    });
+    // Size selector
+    document.querySelectorAll('.size-options a').forEach(opt => {
+      opt.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelectorAll('.size-options a').forEach(o => o.classList.remove('active'));
+        opt.classList.add('active');
+      });
+    });
+  </script>
+
+  <!-- You May Also Like -->
+  <section style="background:var(--cloud);padding:4rem 0 6rem;">
+    <div class="container">
+      <div class="section-head center reveal">
+        <p class="eyebrow">More to Love</p>
+        <h2 class="section-title">You May Also Like</h2>
+      </div>
+      <div class="product-grid reveal-stagger" style="grid-template-columns:repeat(4,1fr);">
+        <a class="product" href="product-detail.html">
+          <div class="product-media"><img src="IMG-20260709-WA0004.jpg" alt="Passport Folio" loading="lazy" /><button class="wishlist-btn">♡</button><div class="quick-add" data-product="Passport Folio">Add to Bag</div></div>
+          <div class="product-info"><h3>Passport Folio</h3><span>KES 6,200</span></div>
+        </a>
+        <a class="product" href="product-detail.html">
+          <div class="product-media"><img src="IMG-20260709-WA0002.jpg" alt="Sleep Hood Mask" loading="lazy" /><button class="wishlist-btn">♡</button><div class="quick-add" data-product="Sleep Hood Mask">Add to Bag</div></div>
+          <div class="product-info"><h3>Sleep Hood Mask</h3><span>KES 4,800</span></div>
+        </a>
+        <a class="product" href="product-detail.html">
+          <div class="product-media"><img src="IMG-20260709-WA0003.jpg" alt="Runway Duffle" loading="lazy" /><button class="wishlist-btn">♡</button><div class="quick-add" data-product="Runway Duffle">Add to Bag</div></div>
+          <div class="product-info"><h3>Runway Duffle</h3><span>KES 18,500</span></div>
+        </a>
+        <a class="product" href="product-detail.html">
+          <div class="product-media"><img src="IMG-20260709-WA0004.jpg" alt="First Class Wrap" loading="lazy" /><button class="wishlist-btn">♡</button><div class="quick-add" data-product="First Class Wrap">Add to Bag</div></div>
+          <div class="product-info"><h3>First Class Travel Wrap</h3><span>KES 9,800</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter" id="newsletter">
+    <div class="newsletter-inner reveal">
+      <p class="eyebrow">Join the List</p>
+      <h2 class="section-title">Welcome Aboard</h2>
+      <p>New drops, editorial stories and crew-only access — straight to your inbox.</p>
+      <form class="news-form" id="newsletterForm">
+        <input type="email" placeholder="Enter your email" aria-label="Email" required id="newsletterEmail" />
+        <button class="btn btn-light" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Account Section -->
+  <section class="account" id="account" style="padding: 4rem 0; background: #fff;">
+    <div class="container reveal">
+      <div class="section-head center">
+        <p class="eyebrow">Your Account</p>
+        <h2 class="section-title">Welcome Back</h2>
+        <p style="text-align:center; color: rgba(26,26,26,0.6); margin-top: 1rem;">Sign in to manage your orders and account details.</p>
+      </div>
+      <div style="max-width: 420px; margin: 2rem auto 0; display: grid; gap: 1rem;">
+        <input type="email" placeholder="Email address" style="width: 100%; padding: 0.9rem 1rem; border: 1px solid rgba(0,0,0,0.1); background: var(--cream); font-family: inherit; font-size: 0.9rem;" />
+        <input type="password" placeholder="Password" style="width: 100%; padding: 0.9rem 1rem; border: 1px solid rgba(0,0,0,0.1); background: var(--cream); font-family: inherit; font-size: 0.9rem;" />
+        <button class="btn btn-light" style="width: 100%;">Sign In</button>
+        <p style="text-align: center; font-size: 0.85rem; color: rgba(26,26,26,0.5);">Don't have an account? <a href="#" style="color: #c8102e;">Create one</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact" style="padding: 4rem 0; background: var(--cream);">
+    <div class="container reveal">
+      <div class="section-head center">
+        <p class="eyebrow">Contact Us</p>
+        <h2 class="section-title">Get in Touch</h2>
+        <p style="text-align:center; color: rgba(26,26,26,0.6); margin-top: 1rem; max-width: 500px; margin-left: auto; margin-right: auto;">Questions about an order or our products? We're here to help.</p>
+      </div>
+      <div style="max-width: 500px; margin: 2rem auto 0; display: grid; gap: 1rem;">
+        <input type="text" placeholder="Your name" style="width: 100%; padding: 0.9rem 1rem; border: 1px solid rgba(0,0,0,0.1); background: #fff; font-family: inherit; font-size: 0.9rem;" />
+        <input type="email" placeholder="Email address" style="width: 100%; padding: 0.9rem 1rem; border: 1px solid rgba(0,0,0,0.1); background: #fff; font-family: inherit; font-size: 0.9rem;" />
+        <textarea placeholder="How can we help?" style="width: 100%; padding: 0.9rem 1rem; border: 1px solid rgba(0,0,0,0.1); background: #fff; font-family: inherit; font-size: 0.9rem; min-height: 120px;"></textarea>
+        <button class="btn btn-light" style="width: 100%;">Send Message</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">AVIWAY</div>
+      <div class="footer-cols">
+        <div><h5>Shop</h5><a href="shop.php">New In</a><a href="shop.php">Travel</a><a href="shop.php">Everyday</a><a href="shop.php">Limited</a></div>
+        <div><h5>Brand</h5><a href="index.html#about">About</a><a href="journal.html">Flight Log</a><a href="shop.php">All Products</a></div>
+        <div><h5>Support</h5><a href="shop.php">Shipping Info</a><a href="product-detail.html">Size Guide</a><a href="shop.php">Payment Options</a><a href="index.html#contact">Contact</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> AVIWAY. Africa's premium aviation lifestyle brand.</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

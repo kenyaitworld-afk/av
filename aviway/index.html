@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVIWAY — Premium Aviation Lifestyle</title>
+  <meta name="description" content="AVIWAY — Africa's premium aviation lifestyle brand. Considered essentials for those who live above the clouds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Loading overlay: heartbeat transforms into aircraft -->
+  <div class="loader" id="loader">
+    <div class="loader-heart" id="loaderHeart">
+      <svg viewBox="0 0 100 100" width="78" height="78" aria-hidden="true">
+        <path class="heart-path" d="M50 88 C 50 88, 12 58, 12 34 C 12 20, 24 14, 34 14 C 42 14, 48 20, 50 26 C 52 20, 58 14, 66 14 C 76 14, 88 20, 88 34 C 88 58, 50 88, 50 88 Z" fill="none" stroke="#c8102e" stroke-width="3"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Announcement bar -->
+  <div class="announce">Complimentary worldwide DHL shipping over KES 15,000 — Welcome Aboard.</div>
+
+  <!-- Header -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" style="color:var(--red);">Home</a>
+        <a href="shop.php">Shop</a>
+        <a href="shop.php">Collections</a>
+        <a href="journal.html">Journal</a>
+      </nav>
+      <a href="index.html" class="brand">AVIWAY</a>
+      <div class="nav-right">
+        <button class="icon-btn" aria-label="Search">Search</button>
+        <a href="index.html#account" class="icon-btn" aria-label="Account">Account</a>
+        <button class="cart" aria-label="Cart">Bag (<span class="cart-count">0</span>)<span class="cart-badge" id="cartBadge">0</span></button>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu-overlay" id="menuOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-btn" id="closeMenu">✕</button>
+     <a href="index.html">Home</a>
+     <a href="shop.php">Shop</a>
+     <a href="shop.php">Collections</a>
+     <a href="journal.html">Journal</a>
+     <a href="index.html#account" style="margin-top:20px;color:var(--red);">Account</a>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-media"><img src="IMG-20260709-WA0002.jpg" alt="Airport lifestyle"/></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="eyebrow">The Spring Collection</p>
+      <h1 class="hero-title">Above<br/>The Clouds</h1>
+      <a href="shop.php" class="btn btn-light">Shop the Edit</a>
+    </div>
+    <div class="scroll-indicator">
+      Scroll
+      <span></span>
+    </div>
+  </section>
+
+  <!-- New In / product grid -->
+  <section class="shop" id="shop">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Just Landed</p>
+      <h2 class="section-title">New In</h2>
+    </div>
+    <div class="product-grid reveal-stagger">
+      <a class="product" href="product-detail.html">
+        <div class="product-media">
+          <img src="IMG-20260709-WA0003.jpg" alt="The Cabin Tote" loading="lazy" />
+          <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+          <div class="quick-add" data-product="Cabin Tote">Add to Bag</div>
+        </div>
+        <div class="product-info"><h3>The Cabin Tote</h3><span>KES 12,500</span></div>
+      </a>
+      <a class="product" href="product-detail.html">
+        <div class="product-media">
+          <img src="IMG-20260709-WA0004.jpg" alt="Passport Folio" loading="lazy" />
+          <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+          <div class="quick-add" data-product="Passport Folio">Add to Bag</div>
+        </div>
+        <div class="product-info"><h3>Passport Folio</h3><span>KES 6,200</span></div>
+      </a>
+      <a class="product" href="product-detail.html">
+        <div class="product-media">
+          <img src="IMG-20260709-WA0002.jpg" alt="Sleep Hood Mask" loading="lazy" />
+          <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+          <div class="quick-add" data-product="Sleep Hood Mask">Add to Bag</div>
+        </div>
+        <div class="product-info"><h3>Sleep Hood Mask</h3><span>KES 4,800</span></div>
+      </a>
+      <a class="product" href="product-detail.html">
+        <div class="product-media">
+          <img src="IMG-20260709-WA0003.jpg" alt="Everyday Pouch" loading="lazy" />
+          <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+          <div class="quick-add" data-product="Everyday Pouch">Add to Bag</div>
+        </div>
+        <div class="product-info"><h3>Everyday Pouch</h3><span>KES 5,400</span></div>
+      </a>
+    </div>
+    <div class="center" style="margin-top:3rem;">
+      <a href="shop.php" class="btn btn-light">View All</a>
+    </div>
+  </section>
+
+  <!-- Full-bleed editorial banner -->
+  <section class="banner reveal">
+    <div class="banner-media"><img src="IMG-20260709-WA0004.jpg" alt=""/></div>
+    <div class="banner-overlay"></div>
+    <div class="banner-content">
+      <p class="eyebrow light">Crafted for Crew</p>
+      <h2 class="banner-title">Quiet luxury,<br/>built to fly.</h2>
+      <a href="shop.php" class="btn btn-light">Discover the Brand</a>
+    </div>
+  </section>
+
+  <!-- Shop by Category tiles -->
+  <section class="categories" id="categories">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Curated</p>
+      <h2 class="section-title">Shop by Collection</h2>
+    </div>
+    <div class="category-grid reveal-stagger">
+      <a class="category-tile" href="shop.php">
+        <img src="IMG-20260709-WA0003.jpg" alt="Travel Essentials"/>
+        <div class="tile-label"><h3>Travel Essentials</h3><span>Shop Now</span></div>
+      </a>
+      <a class="category-tile" href="shop.php">
+        <img src="IMG-20260709-WA0004.jpg" alt="Everyday Essentials"/>
+        <div class="tile-label"><h3>Everyday Essentials</h3><span>Shop Now</span></div>
+      </a>
+      <a class="category-tile" href="shop.php">
+        <img src="IMG-20260709-WA0002.jpg" alt="Limited Editions"/>
+        <div class="tile-label"><h3>Limited Editions</h3><span>Shop Now</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- About / editorial split -->
+  <section class="about" id="about">
+    <div class="about-media reveal-left"><img src="IMG-20260709-WA0004.jpg" alt="Founder"/></div>
+    <div class="about-body reveal-right">
+      <p class="eyebrow">Our Story</p>
+      <h2 class="section-title">Born on the tarmac.</h2>
+      <p>AVIWAY began with a frustration with disposable travel gear — and a belief that African aviation deserved its own premium mark. Minimal. Luxurious. Functional. Timeless. Confident.</p>
+      <p>Each piece is crew-tested and engineered with heavyweight cotton, YKK zippers and thoughtful pockets for the moments between departure and arrival.</p>
+      <a href="shop.php" class="btn btn-light">View the Collection</a>
+    </div>
+  </section>
+
+  <!-- Journal -->
+  <section class="journal" id="journal">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Editorial</p>
+      <h2 class="section-title">From the Journal</h2>
+    </div>
+    <div class="journal-grid reveal-stagger">
+      <a class="journal-card" href="journal.html">
+        <div class="journal-media"><img src="IMG-20260709-WA0002.jpg" alt="" loading="lazy"/></div>
+        <div class="journal-info"><span class="tag">Travel</span><h3>The art of packing light</h3><p>Read More</p></div>
+      </a>
+      <a class="journal-card" href="journal.html">
+        <div class="journal-media"><img src="IMG-20260709-WA0003.jpg" alt="" loading="lazy"/></div>
+        <div class="journal-info"><span class="tag">Culture</span><h3>Life above the clouds</h3><p>Read More</p></div>
+      </a>
+      <a class="journal-card" href="journal.html">
+        <div class="journal-media"><img src="IMG-20260709-WA0004.jpg" alt="" loading="lazy"/></div>
+        <div class="journal-info"><span class="tag">Craft</span><h3>Why YKK matters</h3><p>Read More</p></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="testimonials-inner">
+      <div class="section-head center reveal">
+        <p class="eyebrow">Crew Tested</p>
+        <h2 class="section-title">What They Say</h2>
+      </div>
+      <div class="testimonials-grid reveal-stagger">
+        <div class="testimonial">
+          <p>The Cabin Tote is the only bag I've used that actually survives full flights, worn out terminals and still looks crisp. Quiet luxury at its finest.</p>
+          <div class="testimonial-author">Captain N. Karanja</div>
+          <div class="testimonial-role">Boeing 787 Captain, KQ</div>
+        </div>
+        <div class="testimonial">
+          <p>Finally, a brand that understands the crew lifestyle. The Passport Folio gets compliments everywhere. The attention to detail is unmatched.</p>
+          <div class="testimonial-author">Senior Purser M. Achieng</div>
+          <div class="testimonial-role">Middle East & Africa Routes</div>
+        </div>
+        <div class="testimonial">
+          <p>I travel weekly between Nairobi and Johannesburg. AVIWAY's Everyday Pouch replaced three bags. Less fumbling at security, more confidence in the terminal.</p>
+          <div class="testimonial-author">Dispatcher J. Mwangi</div>
+          <div class="testimonial-role">Operations, Jambojet</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Account Section -->
+  <section class="account" id="account" style="padding: 4rem 0; background: #fff;">
+    <div class="container reveal">
+      <div class="section-head center">
+        <p class="eyebrow">Your Account</p>
+        <h2 class="section-title">Welcome Back</h2>
+        <p style="text-align:center; color: rgba(26,26,26,0.6); margin-top: 1rem;">Sign in to manage your orders and account details.</p>
+      </div>
+      <div style="max-width: 420px; margin: 2rem auto 0; display: grid; gap: 1rem;">
+        <input type="email" placeholder="Email address" style="width: 100%; padding: 0.9rem 1rem; border: 1px solid rgba(0,0,0,0.1); background: #f4f1ea; font-family: inherit; font-size: 0.9rem;" />
+        <input type="password" placeholder="Password" style="width: 100%; padding: 0.9rem 1rem; border: 1px solid rgba(0,0,0,0.1); background: #f4f1ea; font-family: inherit; font-size: 0.9rem;" />
+        <button class="btn btn-light" style="width: 100%;">Sign In</button>
+        <p style="text-align: center; font-size: 0.85rem; color: rgba(26,26,26,0.5);">Don't have an account? <a href="#" style="color: #c8102e;">Create one</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter" id="newsletter">
+    <div class="newsletter-inner reveal">
+      <p class="eyebrow">Join the List</p>
+      <h2 class="section-title">Welcome Aboard</h2>
+      <p>New drops, editorial stories and crew-only access — straight to your inbox.</p>
+      <form class="news-form" id="newsletterForm">
+        <input type="email" placeholder="Enter your email" aria-label="Email" required id="newsletterEmail" />
+        <button class="btn btn-light" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3>Your Bag</h3>
+      <button class="close-btn" id="closeCart">✕</button>
+    </div>
+    <div class="cart-drawer-body" id="cartDrawerBody">
+      <p style="text-align:center;padding:3rem 0;color:var(--grey);">Your bag is empty.</p>
+    </div>
+    <div class="cart-drawer-footer" id="cartDrawerFooter" style="display:none;">
+      <div style="display:flex;justify-content:space-between;padding:1.5rem 0;border-top:1px solid rgba(0,0,0,.06);">
+        <span style="font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;">Subtotal</span>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;" id="cartTotal">KES 0</span>
+      </div>
+      <button class="btn btn-light" style="width:100%;" id="checkoutBtn">Welcome Aboard — Checkout</button>
+      <p style="text-align:center;font-size:.68rem;color:var(--grey);margin-top:1rem;">Shipping & taxes calculated at checkout</p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact" style="padding: 4rem 0; background: #f4f1ea;">
+    <div class="container reveal">
+      <div class="section-head center">
+        <p class="eyebrow">Contact Us</p>
+        <h2 class="section-title">Get in Touch</h2>
+        <p style="text-align:center; color: rgba(26,26,26,0.6); margin-top: 1rem; max-width: 500px; margin-left: auto; margin-right: auto;">Questions about an order or our products? We're here to help.</p>
+      </div>
+      <div style="max-width: 500px; margin: 2rem auto 0; display: grid; gap: 1rem;">
+        <input type="text" placeholder="Your name" style="width: 100%; padding: 0.9rem 1rem; border: 1px solid rgba(0,0,0,0.1); background: #fff; font-family: inherit; font-size: 0.9rem;" />
+        <input type="email" placeholder="Email address" style="width: 100%; padding: 0.9rem 1rem; border: 1px solid rgba(0,0,0,0.1); background: #fff; font-family: inherit; font-size: 0.9rem;" />
+        <textarea placeholder="How can we help?" style="width: 100%; padding: 0.9rem 1rem; border: 1px solid rgba(0,0,0,0.1); background: #fff; font-family: inherit; font-size: 0.9rem; min-height: 120px;"></textarea>
+        <button class="btn btn-light" style="width: 100%;">Send Message</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">AVIWAY</div>
+      <div class="footer-cols">
+        <div><h5>Shop</h5><a href="shop.php">New In</a><a href="shop.php">Travel</a><a href="shop.php">Everyday</a><a href="shop.php">Limited</a></div>
+        <div><h5>Brand</h5><a href="index.html#about">About</a><a href="journal.html">Flight Log</a><a href="shop.php">All Products</a></div>
+        <div><h5>Support</h5><a href="shop.php">Shipping Info</a><a href="product-detail.html">Size Guide</a><a href="shop.php">Payment Options</a><a href="index.html#contact">Contact</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> AVIWAY. Africa's premium aviation lifestyle brand.</div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Cart drawer functionality
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartDrawerOverlay = document.getElementById('cartDrawerOverlay');
+    const closeCart = document.getElementById('closeCart');
+    const cartBtn = document.querySelector('.cart');
+    const cartDrawerBody = document.getElementById('cartDrawerBody');
+    const cartDrawerFooter = document.getElementById('cartDrawerFooter');
+    const cartTotal = document.getElementById('cartTotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    function openCartDrawer() {
+      cartDrawer.classList.add('open');
+      cartDrawerOverlay.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCartDrawer() {
+      cartDrawer.classList.remove('open');
+      cartDrawerOverlay.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    if (cartBtn) cartBtn.addEventListener('click', (e) => { e.preventDefault(); openCartDrawer(); });
+    if (closeCart) closeCart.addEventListener('click', closeCartDrawer);
+    if (cartDrawerOverlay) cartDrawerOverlay.addEventListener('click', closeCartDrawer);
+
+    // Checkout button
+    if (checkoutBtn) {
+      checkoutBtn.addEventListener('click', () => {
+        showToast('✈️ Welcome Aboard — Order confirmed!');
+        setTimeout(() => {
+          closeCartDrawer();
+          cartCount = 0;
+          cartBadge.textContent = '0';
+          cartBadge.classList.remove('show');
+          cartCountEl.textContent = '0';
+          localStorage.removeItem('aviway_cart');
+          updateCartDrawer();
+        }, 1500);
+      });
+    }
+
+    function updateCartDrawer() {
+      const cart = JSON.parse(localStorage.getItem('aviway_cart') || '[]');
+      if (cart.length === 0) {
+        cartDrawerBody.innerHTML = '<p style="text-align:center;padding:3rem 0;color:var(--grey);">Your bag is empty.</p>';
+        cartDrawerFooter.style.display = 'none';
+      } else {
+        let total = 0;
+        cartDrawerBody.innerHTML = cart.map(item => {
+          total += item.price * item.quantity;
+          return `
+            <div style="display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(0,0,0,.04);">
+              <div style="width:72px;height:90px;background:var(--sand);flex-shrink:0;border-radius:2px;overflow:hidden;">
+                <img src="IMG-20260709-WA0003.jpg" alt="${item.name}" style="width:100%;height:100%;object-fit:cover;" />
+              </div>
+              <div style="flex:1;">
+                <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;margin-bottom:.2rem;">${item.name}</h4>
+                <p style="font-size:.75rem;color:var(--grey);">Qty: ${item.quantity}</p>
+                <p style="font-size:.85rem;margin-top:.3rem;">KES ${(item.price * item.quantity).toLocaleString()}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+        cartTotal.textContent = 'KES ' + total.toLocaleString();
+        cartDrawerFooter.style.display = 'block';
+      }
+    }
+
+    updateCartDrawer();
+  </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journal — AVIWAY Premium Aviation Lifestyle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .journal-hero{padding:4rem 0 3rem;text-align:center;background:#fff;}
+    .journal-hero h1{font-size:clamp(2rem,4vw,3rem);font-weight:300;letter-spacing:-0.02em;}
+    .journal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2.5rem;padding:3rem 0;}
+    .journal-card{background:#fff;border-radius:2px;overflow:hidden;transition:transform 0.5s;}
+    .journal-card:hover{transform:translateY(-6px);}
+    .journal-card img{width:100%;height:280px;object-fit:cover;}
+    .journal-card-content{padding:1.5rem 0;}
+    .journal-card-content .tag{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:#c8102e;font-weight:600;}
+    .journal-card-content h3{font-size:1.25rem;font-weight:500;margin:0.5rem 0;}
+    .journal-card-content p{color:rgba(26,26,26,0.6);font-size:0.9rem;}
+  </style>
+</head>
+<body>
+  <div class="announce">Complimentary worldwide DHL shipping over KES 15,000 — Welcome Aboard.</div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <nav class="nav-links" id="navLinks">
+        <a href="index.php">Home</a>
+        <a href="shop.php">Shop</a>
+        <a href="shop.php">Collections</a>
+        <a href="journal.html" style="color:var(--red);">Journal</a>
+      </nav>
+      <a href="index.php" class="brand">AVIWAY</a>
+      <div class="nav-right">
+        <button class="icon-btn" aria-label="Search">Search</button>
+        <a href="index.php#account" class="icon-btn" aria-label="Account">Account</a>
+        <button class="cart" aria-label="Cart">Bag (<span class="cart-count">0</span>)<span class="cart-badge" id="cartBadge">0</span></button>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu-overlay" id="menuOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-btn" id="closeMenu">&#10005;</button>
+     <a href="index.php">Home</a>
+     <a href="shop.php">Shop</a>
+     <a href="shop.php">Collections</a>
+     <a href="journal.html">Journal</a>
+     <a href="index.php#account" style="margin-top:20px;color:var(--red);">Account</a>
+  </div>
+
+  <section class="journal-hero">
+    <h1>Flight Log</h1>
+    <p style="color:rgba(26,26,26,0.6);margin-top:0.5rem;">Stories from the journey</p>
+  </section>
+
+  <section class="container">
+    <div class="journal-grid">
+      <a href="#" class="journal-card">
+        <img src="IMG-20260709-WA0002.jpg" alt="The art of packing light">
+        <div class="journal-card-content">
+          <span class="tag">Travel</span>
+          <h3>The art of packing light</h3>
+          <p>Master the carry-on with our guide to minimalist travel essentials.</p>
+        </div>
+      </a>
+      <a href="#" class="journal-card">
+        <img src="IMG-20260709-WA0003.jpg" alt="Life above the clouds">
+        <div class="journal-card-content">
+          <span class="tag">Culture</span>
+          <h3>Life above the clouds</h3>
+          <p>African aviation culture meets premium lifestyle design.</p>
+        </div>
+      </a>
+      <a href="#" class="journal-card">
+        <img src="IMG-20260709-WA0004.jpg" alt="Why YKK matters">
+        <div class="journal-card-content">
+          <span class="tag">Craft</span>
+          <h3>Why YKK matters</h3>
+          <p>The hidden engineering behind aviation-grade luggage.</p>
+        </div>
+      </a>
+  </div>
+</div>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="testimonials-inner">
+      <div class="section-head center reveal">
+        <p class="eyebrow">Crew Tested</p>
+        <h2 class="section-title">What They Say</h2>
+      </div>
+      <div class="testimonials-grid reveal-stagger">
+        <div class="testimonial">
+          <p>The Cabin Tote is the only bag I've used that actually survives full flights, worn out terminals and still looks crisp. Quiet luxury at its finest.</p>
+          <div class="testimonial-author">Captain N. Karanja</div>
+          <div class="testimonial-role">Boeing 787 Captain, KQ</div>
+        </div>
+        <div class="testimonial">
+          <p>Finally, a brand that understands the crew lifestyle. The Passport Folio gets compliments everywhere. The attention to detail is unmatched.</p>
+          <div class="testimonial-author">Senior Purser M. Achieng</div>
+          <div class="testimonial-role">Middle East & Africa Routes</div>
+        </div>
+        <div class="testimonial">
+          <p>I travel weekly between Nairobi and Johannesburg. AVIWAY's Everyday Pouch replaced three bags. Less fumbling at security, more confidence in the terminal.</p>
+          <div class="testimonial-author">Dispatcher J. Mwangi</div>
+          <div class="testimonial-role">Operations, Jambojet</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">AVIWAY</div>
+      <div class="footer-cols">
+        <div><h5>Shop</h5><a href="shop.php">New In</a><a href="shop.php">Travel</a><a href="shop.php">Everyday</a><a href="shop.php">Limited</a></div>
+        <div><h5>Brand</h5><a href="index.php#about">About</a><a href="shop.php">Collections</a><a href="shop.php">All Products</a></div>
+        <div><h5>Support</h5><a href="shop.php">Shipping Info</a><a href="product-detail.php">Size Guide</a><a href="shop.php">Payment Options</a><a href="index.php#contact">Contact</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> AVIWAY. Africa's premium aviation lifestyle brand.</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
